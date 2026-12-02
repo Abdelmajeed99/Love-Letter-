@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Forever Yours 💕</title>
+  <meta name="theme-color" content="#fff1f2" />
+  <title>Forever Yours, Viktorie 💕</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💕</text></svg>"
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -11,6 +16,8 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
+  <script src="config.js" defer></script>
+  <script src="yes.js" defer></script>
 </head>
 <body class="yes-page">
   <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
@@ -19,10 +26,13 @@
   <main class="yes-container">
     <!-- Hero Celebration -->
     <section class="hero-banner">
-      <span class="badge">She said Yes ❤️</span>
-      <h1 id="celebrationTitle">You just made me the happiest person alive.</h1>
+      <div class="badge-row">
+        <span class="badge">She said Yes ❤️</span>
+        <span class="badge badge-czech" id="czechBadge">Czechia • Miluju tě</span>
+      </div>
+      <h1 id="celebrationTitle">You just made me the happiest person alive, Viktorie.</h1>
       <p id="celebrationSubtitle">
-        Since you said yes, I made this little corner of the internet just for you.
+        From Czechia straight to my heart — I made this little corner of the internet just for you.
       </p>
       <div class="button-stage">
         <button type="button" class="btn btn-yes" id="hugBtn">Send a Virtual Hug 🤍</button>
@@ -31,7 +41,58 @@
       <p class="escape-hint" id="hugFeedback" aria-live="polite"></p>
     </section>
 
-    <!-- 1. Sealed Love Letter -->
+    <!-- Birthday Countdown & Valorant Ascendant Promise -->
+    <section class="spotlight-grid" aria-label="Birthday and Promise">
+      <article class="section-card spotlight-card">
+        <span class="badge">March 5th</span>
+        <h2 class="spotlight-title" id="bdayHeading">Countdown to Your Day 🎂</h2>
+        <p class="spotlight-subtitle" id="bdaySubtitle">Every day brings me closer to spoiling you on March 5.</p>
+        <div class="countdown-row" id="countdownRow" aria-live="polite">
+          <div class="countdown-box">
+            <span class="countdown-num" id="bdayDays">--</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-num" id="bdayHours">--</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-num" id="bdayMinutes">--</span>
+            <span class="countdown-label">Mins</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="section-card spotlight-card">
+        <span class="badge">Valorant Promise 🎯</span>
+        <h2 class="spotlight-title" id="valTitle">My Small Promise to You</h2>
+        <p class="spotlight-subtitle" id="valSubtitle">Road to Ascendant in Valorant</p>
+        <p class="promise-body" id="valDescription"></p>
+        <div class="rank-pill-row">
+          <span class="rank-badge">Target: <strong id="valTarget">Ascendant</strong></span>
+          <button type="button" class="btn-secondary btn-compact" id="valCheerBtn">Cheer Me On ✨</button>
+        </div>
+        <p class="escape-hint" id="valFeedback" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <!-- Her Favorite Colors -->
+    <section class="section-card">
+      <div class="section-header">
+        <span class="badge">Your Palette</span>
+        <h2>Colors That Remind Me of You</h2>
+        <p>Pink, Navy Blue, Wine Red & Olive Green — tap any color to tint this page in your favorite shade.</p>
+      </div>
+
+      <div class="colors-grid" id="colorsGrid"></div>
+
+      <div class="color-controls">
+        <span class="active-color-label" id="activeColorLabel">Default Rose Theme</span>
+        <button type="button" class="btn-link" id="resetColorBtn" hidden>Reset Theme</button>
+      </div>
+    </section>
+
+    <!-- Sealed Love Letter -->
     <section class="section-card">
       <div class="section-header">
         <span class="badge">Love Letter</span>
@@ -46,14 +107,14 @@
         </button>
 
         <article class="letter-paper" id="letterPaper">
-          <h3 id="letterHeading">For You, Always</h3>
+          <h3 id="letterHeading">My Dearest, Viktorie</h3>
           <div id="letterBody"></div>
           <p class="letter-signature" id="letterSignature"></p>
         </article>
       </div>
     </section>
 
-    <!-- 2. Reasons I Love You Deck -->
+    <!-- Reasons I Love You Deck -->
     <section class="section-card">
       <div class="section-header">
         <span class="badge">Little Truths</span>
@@ -70,7 +131,7 @@
       </div>
     </section>
 
-    <!-- 3. Open When... Envelopes -->
+    <!-- Open When... Envelopes -->
     <section class="section-card">
       <div class="section-header">
         <span class="badge">For Any Moment</span>
@@ -81,7 +142,7 @@
       <div class="open-when-grid" id="openWhenGrid"></div>
     </section>
 
-    <!-- 4. Redeemable Love Coupons -->
+    <!-- Redeemable Love Coupons -->
     <section class="section-card">
       <div class="section-header">
         <span class="badge">Just For You</span>
@@ -93,12 +154,9 @@
     </section>
 
     <footer class="promise-footer">
-      <p id="footerPromise">Made with all my love, just for you.</p>
+      <p id="footerPromise">Made with all my love for Viktorie.</p>
       <a href="index.html" class="back-link">← Ask me again</a>
     </footer>
   </main>
-
-  <script src="config.js"></script>
-  <script src="yes.js"></script>
 </body>
 </html>
