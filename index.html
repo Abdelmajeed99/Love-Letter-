@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Love You ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="landing-page">
+  <div class="ambient-hearts" id="ambientHearts" aria-hidden="true"></div>
+
+  <main class="landing-card">
+    <span class="badge" id="landingBadge">A little question for you</span>
+    <div class="heart-pulse" aria-hidden="true">❤️</div>
+    <h1 class="landing-title" id="landingTitle">I love you.</h1>
+    <p class="landing-subtitle" id="landingSubtitle">
+      More than words on a screen could ever hold. Do you love me too?
+    </p>
+
+    <div class="button-stage" id="buttonStage">
+      <button type="button" class="btn btn-yes" id="yesBtn">Yes, forever ❤️</button>
+      <button type="button" class="btn btn-no" id="noBtn">No</button>
+    </div>
+
+    <p class="escape-hint" id="escapeHint" aria-live="polite"></p>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

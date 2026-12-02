@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forever Yours 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="yes-page">
+  <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+  <div class="ambient-hearts" id="ambientHearts" aria-hidden="true"></div>
+
+  <main class="yes-container">
+    <!-- Hero Celebration -->
+    <section class="hero-banner">
+      <span class="badge">She said Yes ❤️</span>
+      <h1 id="celebrationTitle">You just made me the happiest person alive.</h1>
+      <p id="celebrationSubtitle">
+        Since you said yes, I made this little corner of the internet just for you.
+      </p>
+      <div class="button-stage">
+        <button type="button" class="btn btn-yes" id="hugBtn">Send a Virtual Hug 🤍</button>
+        <button type="button" class="btn-secondary" id="replayConfettiBtn">Replay Celebration ✨</button>
+      </div>
+      <p class="escape-hint" id="hugFeedback" aria-live="polite"></p>
+    </section>
+
+    <!-- 1. Sealed Love Letter -->
+    <section class="section-card">
+      <div class="section-header">
+        <span class="badge">Love Letter</span>
+        <h2>A Note From My Heart</h2>
+        <p>Tap the envelope whenever you want to read it.</p>
+      </div>
+
+      <div class="envelope-wrapper">
+        <button type="button" class="envelope-btn" id="toggleLetterBtn" aria-expanded="false">
+          <span aria-hidden="true">💌</span>
+          <span id="toggleLetterLabel">Open My Letter</span>
+        </button>
+
+        <article class="letter-paper" id="letterPaper">
+          <h3 id="letterHeading">For You, Always</h3>
+          <div id="letterBody"></div>
+          <p class="letter-signature" id="letterSignature"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Reasons I Love You Deck -->
+    <section class="section-card">
+      <div class="section-header">
+        <span class="badge">Little Truths</span>
+        <h2>Reasons I Fall For You</h2>
+        <p>Every tap reveals another reason why you mean so much to me.</p>
+      </div>
+
+      <div class="reason-stage">
+        <div class="reason-card" id="reasonCard">
+          <span class="reason-count" id="reasonCount">Reason 1 of 1</span>
+          <p class="reason-text" id="reasonText"></p>
+        </div>
+        <button type="button" class="btn-secondary" id="nextReasonBtn">Next Reason 💕</button>
+      </div>
+    </section>
+
+    <!-- 3. Open When... Envelopes -->
+    <section class="section-card">
+      <div class="section-header">
+        <span class="badge">For Any Moment</span>
+        <h2>Open When…</h2>
+        <p>Pocket notes saved here for whatever kind of day you're having.</p>
+      </div>
+
+      <div class="open-when-grid" id="openWhenGrid"></div>
+    </section>
+
+    <!-- 4. Redeemable Love Coupons -->
+    <section class="section-card">
+      <div class="section-header">
+        <span class="badge">Just For You</span>
+        <h2>Redeemable Love Coupons</h2>
+        <p>Pick any coupon below — screenshot it or send me a text to redeem it anytime.</p>
+      </div>
+
+      <div class="coupons-grid" id="couponsGrid"></div>
+    </section>
+
+    <footer class="promise-footer">
+      <p id="footerPromise">Made with all my love, just for you.</p>
+      <a href="index.html" class="back-link">← Ask me again</a>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="yes.js"></script>
+</body>
+</html>

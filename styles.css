@@ -1,0 +1,625 @@
+:root {
+  --bg-cream: #fff8f6;
+  --bg-blush: #ffeef2;
+  --card-bg: rgba(255, 255, 255, 0.88);
+  --rose: #e11d48;
+  --rose-dark: #be123c;
+  --rose-soft: #fda4af;
+  --rose-tint: #fff1f2;
+  --gold: #d97706;
+  --text-main: #2d1820;
+  --text-muted: #71515d;
+  --border-soft: rgba(225, 29, 72, 0.14);
+  --shadow-soft: 0 20px 50px rgba(190, 18, 60, 0.1);
+  --shadow-hover: 0 14px 30px rgba(225, 29, 72, 0.25);
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(253, 164, 175, 0.35), transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(254, 205, 211, 0.45), transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(255, 228, 230, 0.6), transparent 50%),
+    linear-gradient(160deg, var(--bg-cream) 0%, var(--bg-blush) 100%);
+  overflow-x: hidden;
+}
+
+/* Floating ambient hearts layer */
+.ambient-hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.ambient-heart {
+  position: absolute;
+  bottom: -40px;
+  color: rgba(225, 29, 72, 0.18);
+  animation: floatUp linear infinite;
+  user-select: none;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(0.9);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(24deg) scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* ---------- Page 1: Landing ---------- */
+.landing-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 540px;
+  padding: 48px 36px 42px;
+  text-align: center;
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 30px;
+  box-shadow: var(--shadow-soft);
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--rose-tint);
+  color: var(--rose-dark);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.heart-pulse {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  margin: 4px auto 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffe4e6, #fecdd3);
+  color: var(--rose);
+  font-size: 2rem;
+  animation: heartbeat 1.7s ease-in-out infinite;
+  box-shadow: 0 10px 24px rgba(225, 29, 72, 0.16);
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.12); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.08); }
+  70% { transform: scale(1); }
+}
+
+.landing-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 6vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0 0 14px;
+  color: var(--text-main);
+}
+
+.landing-subtitle {
+  font-size: 1.06rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  margin: 0 auto 30px;
+  max-width: 400px;
+}
+
+.button-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  min-height: 64px;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 14px 32px;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s ease,
+              background-color 0.22s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, #f43f5e, #e11d48);
+  color: #fff;
+  box-shadow: 0 10px 25px rgba(225, 29, 72, 0.28);
+  position: relative;
+  z-index: 3;
+}
+
+.btn-yes:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-yes:active {
+  transform: scale(0.98);
+}
+
+.btn-no {
+  background: #fff;
+  color: var(--text-muted);
+  border: 1.5px solid rgba(113, 81, 93, 0.24);
+  box-shadow: 0 6px 16px rgba(45, 24, 32, 0.06);
+  z-index: 10;
+}
+
+.btn-no.is-fleeing {
+  position: fixed;
+  transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              top 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.2s ease;
+}
+
+.escape-hint {
+  min-height: 24px;
+  margin: 20px 0 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--rose-dark);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.escape-hint.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Page 2: Yes Destination ---------- */
+.yes-page {
+  position: relative;
+  padding: 40px 20px 80px;
+}
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.yes-container {
+  position: relative;
+  z-index: 2;
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.hero-banner {
+  text-align: center;
+  padding: 44px 28px;
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-soft);
+  animation: fadeSlideUp 0.7s ease both;
+}
+
+.hero-banner h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  line-height: 1.15;
+  margin: 12px 0 14px;
+}
+
+.hero-banner p {
+  font-size: 1.06rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 560px;
+  margin: 0 auto 24px;
+}
+
+.section-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-soft);
+  padding: 34px 28px;
+  animation: fadeSlideUp 0.7s ease both;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.section-header h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 3.4vw, 2.1rem);
+  margin: 6px 0 8px;
+}
+
+.section-header p {
+  color: var(--text-muted);
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+/* Interactive Love Envelope */
+.envelope-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.envelope-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+  color: var(--rose-dark);
+  border: 1.5px solid var(--rose-soft);
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.envelope-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(225, 29, 72, 0.14);
+}
+
+.letter-paper {
+  width: 100%;
+  max-width: 640px;
+  margin-top: 22px;
+  padding: 32px 28px;
+  border-radius: 22px;
+  background: #fffdfb;
+  border: 1px solid rgba(225, 29, 72, 0.14);
+  box-shadow: 0 16px 35px rgba(45, 24, 32, 0.06);
+  text-align: left;
+  display: none;
+}
+
+.letter-paper.open {
+  display: block;
+  animation: fadeSlideUp 0.45s ease both;
+}
+
+.letter-paper h3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  margin: 0 0 16px;
+  color: var(--rose-dark);
+}
+
+.letter-paper p {
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--text-main);
+  margin: 0 0 14px;
+}
+
+.letter-signature {
+  margin-top: 20px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--rose-dark);
+}
+
+/* Reasons I Love You Deck */
+.reason-stage {
+  max-width: 580px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.reason-card {
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 24px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fff1f2, #ffffff);
+  border: 1px solid var(--border-soft);
+  margin-bottom: 18px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.reason-card.pop {
+  transform: scale(0.98);
+}
+
+.reason-count {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--rose);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.reason-text {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.8vw, 1.5rem);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.btn-secondary {
+  background: var(--rose-tint);
+  color: var(--rose-dark);
+  border: 1px solid var(--rose-soft);
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.96rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  background: #ffe4e6;
+}
+
+/* Open When Envelopes Grid */
+.open-when-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.open-when-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px solid var(--border-soft);
+  background: #fff;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  font-family: var(--font-sans);
+}
+
+.open-when-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(225, 29, 72, 0.1);
+  border-color: var(--rose-soft);
+}
+
+.open-when-emoji {
+  font-size: 1.6rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.open-when-label {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-main);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.open-when-cta {
+  font-size: 0.85rem;
+  color: var(--rose);
+  font-weight: 600;
+}
+
+.open-when-message {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--rose-soft);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  display: none;
+}
+
+.open-when-card.opened .open-when-message {
+  display: block;
+  animation: fadeSlideUp 0.3s ease both;
+}
+
+.open-when-card.opened .open-when-cta {
+  display: none;
+}
+
+/* Love Coupons */
+.coupons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.coupon-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 20px;
+  border-radius: 20px;
+  background: linear-gradient(155deg, #ffffff 0%, #fff5f7 100%);
+  border: 1.5px dashed rgba(225, 29, 72, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.coupon-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(225, 29, 72, 0.1);
+}
+
+.coupon-card.claimed {
+  background: #fff8f9;
+  border-style: solid;
+  border-color: rgba(225, 29, 72, 0.18);
+  opacity: 0.88;
+}
+
+.coupon-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--rose-tint);
+  color: var(--rose-dark);
+  margin-bottom: 10px;
+}
+
+.coupon-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  margin: 0 0 8px;
+}
+
+.coupon-detail {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin: 0 0 16px;
+}
+
+.coupon-btn {
+  align-self: flex-start;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--rose);
+  color: #fff;
+  transition: background-color 0.2s ease, transform 0.18s ease;
+}
+
+.coupon-btn:hover {
+  background: var(--rose-dark);
+  transform: scale(1.03);
+}
+
+.coupon-card.claimed .coupon-btn {
+  background: #fce7f3;
+  color: var(--rose-dark);
+}
+
+/* Secret Promise Footer */
+.promise-footer {
+  text-align: center;
+  padding: 28px 20px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--rose-dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 560px) {
+  .landing-card {
+    padding: 36px 22px 32px;
+  }
+
+  .section-card {
+    padding: 26px 18px;
+  }
+
+  .letter-paper {
+    padding: 24px 18px;
+  }
+
+  .open-when-grid {
+    grid-template-columns: 1fr;
+  }
+}
